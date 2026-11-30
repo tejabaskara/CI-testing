@@ -1,0 +1,24 @@
+name: Hello
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sapa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sapa
+        run: echo "Halo dari GitHub Actions! Dipicu oleh ${{ github.event_name }} dari ${{ github.actor }}"
+
+      - name: Lihat isi repo
+        run: ls -la
